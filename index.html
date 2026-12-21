@@ -103,7 +103,11 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .head2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
 .head2 h2{font-size:clamp(40px,6vw,76px)}
 .head2 p{color:var(--dim);max-width:36ch;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:860px;margin:0 auto}
+.sv .ban{aspect-ratio:16/6}
+.sv .bd{padding:0 28px 28px}
+.sv h3{font-size:clamp(24px,3.4vw,32px)}
+.sv .ico{width:88px;height:88px}
 .sv{--c:var(--c1);position:relative;background:#0c0d11;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
 .sv:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 50px -20px var(--c)}
 .sv .ban{position:relative;aspect-ratio:16/7;background:radial-gradient(circle at 30% 30%,var(--c),transparent 60%),linear-gradient(135deg,#141826,#0a0b10);overflow:hidden}
