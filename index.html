@@ -95,7 +95,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 #big .cap{position:relative;z-index:4;text-shadow:0 2px 12px #000;text-align:center;opacity:var(--no,0);margin-bottom:clamp(14px,3vh,30px)!important;font:600 13px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--acc2);margin:0}
 #big .nums{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:clamp(30px,5vw,90px);row-gap:clamp(18px,3vh,36px);opacity:var(--no,0);transform:scale(var(--ns,.85))}
 #big .n.c{grid-column:1/-1}
-#big .n b{display:block;font:900 clamp(44px,min(7.8vw,12vh),160px)/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 0%,#e3eeff 45%,#7cb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 34px rgba(47,140,255,.5));white-space:nowrap}
+#big .n b{display:block;font:900 clamp(40px,min(6.8vw,9.6vh),140px)/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 0%,#e3eeff 45%,#7cb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 34px rgba(47,140,255,.5));white-space:nowrap}
 #big .n span{display:block;margin-top:10px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase;color:#c3d0e6}
 #big .n span.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;margin-right:8px;vertical-align:1px}
 #big .chip{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(20px,4vh,40px);padding:12px 20px;border-radius:999px;background:rgba(10,14,24,.8);border:1px solid rgba(124,182,255,.3);backdrop-filter:blur(8px);font:600 15px Inter,sans-serif;color:#e6ecf7;opacity:var(--no,0)}
@@ -109,9 +109,10 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
   <div class="in">
     <p class="cap">Combined across every game I've worked on</p>
     <div class="nums">
-      <div class="n"><b id="stV">0</b><span>Roblox visits</span></div>
+      <div class="n"><b id="stV">0</b><span>Visits as in-game mod</span></div>
+      <div class="n"><b id="stV2">0</b><span>Visits as moderator</span></div>
       <div class="n"><b id="stM">0</b><span>Discord members</span></div>
-      <div class="n c"><b id="stO">0</b><span class="live">Online right now</span></div>
+      <div class="n"><b id="stO">0</b><span class="live">Online right now</span></div>
     </div>
     <div class="chip"><i></i>8 games &amp; communities · open to work</div>
   </div>
@@ -491,7 +492,7 @@ fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{al
  const gr=el.querySelector('.grow2');setImg(gr.querySelector('.gi'),v.icon);if(v.name)gr.querySelector('b').textContent=v.name;gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
  const sh=el.querySelector('.shots');sh.innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)sh.remove();
  if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
- banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)});let V=0;Object.values(d).forEach(v=>V+=v.visits||0);if(V)countTo('stV',V);Object.values(d).forEach(v=>(v.shots||[]).forEach(u=>pool.push(u)))}).catch(()=>{}).finally(fillCards));
+ banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)});const gm=['129522611302751','114326934417838'],md=['17625359962'];let V=0,V2=0;gm.forEach(k=>V+=(d[k]||{}).visits||0);md.forEach(k=>V2+=(d[k]||{}).visits||0);if(V)countTo('stV',V);if(V2)countTo('stV2',V2);Object.values(d).forEach(v=>(v.shots||[]).forEach(u=>pool.push(u)))}).catch(()=>{}).finally(fillCards));
 // reviews
 $('rv').innerHTML=reviews.length?reviews.map(r=>`<article class="rc reveal"><div class="sc">${esc(r.rating)}/10 <small>rating</small></div><q>${esc(r.text)}</q><div class="who"><b>${esc(r.name)}</b><span>${esc(r.role||'')}</span></div></article>`).join(''):'<div class="empty">No reviews yet. Be the first to leave one below.</div>';
 let rate=10;const drawStars=()=>{$('rfStars').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" role="radio" aria-checked="${i+1===rate}" class="${i<rate?'on':''}" data-v="${i+1}">${i+1}</button>`).join('')};drawStars();
