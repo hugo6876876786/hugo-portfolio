@@ -84,21 +84,38 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 </div></div>
 
 <style>
-.stats{border-top:1px solid var(--line);background:#07080b}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.stats div.s{padding:30px 20px;border-left:1px solid var(--line)}
-.stats div.s:first-child{border-left:0}
-.stats b{display:block;font:800 clamp(28px,4vw,44px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff}
-.stats span{display:block;margin-top:8px;font-size:13px;color:var(--dim)}
-.stats .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;margin-right:7px;vertical-align:1px}
-@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div.s:nth-child(3){border-left:0}.stats div.s{border-top:1px solid var(--line)}}
+#big{position:relative;overflow:hidden;min-height:max(640px,92vh);display:grid;place-items:center;border-top:1px solid var(--line);background:radial-gradient(ellipse 70% 60% at 50% 50%,#10213f,#06070b 70%)}
+#big .fl{position:absolute;inset:0;pointer-events:none}
+#big .fc{position:absolute;width:var(--w);aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(0,0,0,.55);background:#14161c;transform:translate3d(var(--px,0),var(--py,0),0) rotate(var(--r));opacity:0;transition:opacity 1s,transform .25s ease-out}
+#big .fc.ok{opacity:.92}
+#big .fc img{width:100%;height:100%;object-fit:cover;display:block;animation:bob var(--d) ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-8px) scale(1.02)}to{transform:translateY(8px) scale(1.06)}}
+#big .fc:nth-child(odd) img{animation-direction:alternate-reverse}
+#big .veil{position:absolute;inset:0;background:radial-gradient(ellipse 60% 42% at 50% 52%,rgba(6,7,11,.92),rgba(6,7,11,.55) 60%,rgba(6,7,11,.15));pointer-events:none}
+#big .in{position:relative;z-index:2;text-align:center;padding:60px 16px;width:100%}
+#big .cap{font:600 13px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--acc2);margin:0 0 18px}
+#big .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1240px;margin:0 auto}
+#big .n{white-space:nowrap}
+#big .n b{display:block;font:900 clamp(46px,7.4vw,124px)/.95 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 0%,#dbe9ff 45%,#7cb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(47,140,255,.45))}
+#big .n span{display:block;margin-top:14px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase;color:#b9c6dc}
+#big .n span.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;margin-right:8px;vertical-align:1px}
+#big .chip{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:12px 20px;border-radius:999px;background:rgba(10,14,24,.75);border:1px solid rgba(124,182,255,.3);backdrop-filter:blur(8px);font:600 15px Inter,sans-serif;color:#e6ecf7}
+#big .chip i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+@media(max-width:760px){#big .nums{grid-template-columns:minmax(0,1fr);gap:34px}#big .fc{--w:clamp(110px,34vw,170px)!important}#big .fc:nth-child(n+9){display:none}#big .n{white-space:normal}}
 </style>
-<div class="stats"><div class="wrap">
-  <div class="s"><b id="stV">—</b><span>Roblox visits across games I've worked on</span></div>
-  <div class="s"><b id="stM">—</b><span>Discord members across servers I've staffed</span></div>
-  <div class="s"><b id="stO">—</b><span class="live">Online right now in those servers</span></div>
-  <div class="s"><b>8</b><span>Games &amp; communities</span></div>
-</div></div>
+<section id="big" aria-label="Combined stats">
+  <div class="fl" id="fl"></div>
+  <div class="veil"></div>
+  <div class="in">
+    <p class="cap">Combined across every game I've worked on</p>
+    <div class="nums">
+      <div class="n"><b id="stV">0</b><span>Roblox visits</span></div>
+      <div class="n"><b id="stM">0</b><span>Discord members</span></div>
+      <div class="n"><b id="stO">0</b><span class="live">Online right now</span></div>
+    </div>
+    <div class="chip"><i></i>8 games &amp; communities · open to work</div>
+  </div>
+</section>
 
 <style>
 .marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:#08090b}
@@ -440,16 +457,28 @@ const setImg=(img,src)=>{if(!img||!src)return;img.onload=()=>img.classList.add('
 const banOf=(k,src)=>{const el=$('sv'+k);if(!el||!src||el.dataset.ban)return;el.dataset.ban=1;setImg(el.querySelector('.ban img'),src)};
 const iconBan=(k,src,ext)=>{const el=$('sv'+k);if(!el||!src||el.dataset.ban)return;el.dataset.ban=1;const bn=el.querySelector('.ban'),im=bn.querySelector('img');im.classList.add('blur');setImg(im,src);if(ext){const fg=new Image();fg.className='fg';fg.alt='';fg.onload=()=>fg.classList.add('ok');fg.src=src;bn.insertBefore(fg,bn.querySelector('.ph'))}};
 const icoOf=(k,src)=>{const el=$('sv'+k);if(!el||!src||el.dataset.ico)return;el.dataset.ico=1;const d=el.querySelector('.ico');const im=new Image();im.alt='';im.onload=()=>{d.textContent='';d.appendChild(im)};im.src=src};
+// big stats: count-up numbers + floating game pictures
+const big=$('big');let bigSeen=false;const targets={};
+const fmtBig=n=>n>=1e9?(Math.floor(n/1e8)/10)+'B+':n>=1e6?(Math.floor(n/1e5)/10)+'M+':n>=1e3?Math.floor(n/1e3)+'K+':n+'';
+const runCount=id=>{const el=$(id),n=targets[id];if(!el||!n)return;const t0=performance.now(),D=2000;const tick=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,4);el.textContent=fmtBig(Math.round(n*e));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const countTo=(id,n)=>{targets[id]=n;if(bigSeen)runCount(id)};
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!bigSeen){bigSeen=true;Object.keys(targets).forEach(runCount)}},{threshold:.3}).observe(big);
+const pool=[];
+const spots=[[2,6,-9,18],[25,3,7,15],[50,5,-5,16],[76,7,9,17],[-8,44,6,13],[92,42,-8,13],[3,74,-7,17],[28,80,9,15],[54,78,-10,16],[79,74,7,17]];
+const fillCards=()=>{const imgs=[...new Set(pool)];if(!imgs.length)return;$('fl').innerHTML=spots.map((p,i)=>`<div class="fc" style="left:${p[0]}%;top:${p[1]}%;--r:${p[2]}deg;--w:clamp(130px,${p[3]}vw,300px);--d:${4+i%5}s" data-z="${.4+(i%4)*.25}"><img alt="" src="${esc(imgs[i%imgs.length])}"></div>`).join('');
+ $('fl').querySelectorAll('.fc img').forEach(im=>{im.onload=()=>im.parentNode.classList.add('ok')})};
+let mx=0,my=0;const par=()=>{const r=big.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const sc=(r.top+r.height/2-innerHeight/2)/innerHeight;$('fl').querySelectorAll('.fc').forEach(c=>{const z=+c.dataset.z;c.style.setProperty('--px',(mx*28*z)+'px');c.style.setProperty('--py',(sc*-160*z+my*20*z)+'px')})};
+addEventListener('scroll',par,{passive:true});big.addEventListener('pointermove',e=>{const r=big.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;par()});
 const inv=all.filter(c=>c.invite).map(c=>c.invite),pls=all.filter(c=>c.place).map(c=>c.place);
 fetch('/api/invite?codes='+inv.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.invite];if(!v)return;const el=$('sv'+k);
  el.querySelector('.on').innerHTML='<i></i>'+fmt(v.online)+' online';el.querySelector('.mm').innerHTML='<i class="m"></i>'+fmt(v.members)+' members';
  if(v.desc)el.querySelector('.desc').textContent=v.desc;
- banOf(k,v.banner||v.splash);icoOf(k,v.icon)});all.forEach((c,k)=>{const v=d[c.invite];if(v&&!c.place&&!v.banner&&!v.splash)iconBan(k,v.icon,1)});let M=0,O=0;Object.values(d).forEach(v=>{M+=v.members||0;O+=v.online||0});if(M){$('stM').textContent=fmt(M);$('stO').textContent=fmt(O)}}).catch(()=>{}).finally(()=>
+ banOf(k,v.banner||v.splash);icoOf(k,v.icon)});all.forEach((c,k)=>{const v=d[c.invite];if(v&&!c.place&&!v.banner&&!v.splash)iconBan(k,v.icon,1)});let M=0,O=0;Object.values(d).forEach(v=>{M+=v.members||0;O+=v.online||0});if(M){countTo('stM',M);countTo('stO',O)};Object.values(d).forEach(v=>{if(v.banner)pool.push(v.banner)})}).catch(()=>{}).finally(()=>
 fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.place];if(!v)return;const el=$('sv'+k);
  const gr=el.querySelector('.grow2');setImg(gr.querySelector('.gi'),v.icon);if(v.name)gr.querySelector('b').textContent=v.name;gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
  const sh=el.querySelector('.shots');sh.innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)sh.remove();
  if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
- banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)});let V=0;Object.values(d).forEach(v=>V+=v.visits||0);if(V)$('stV').textContent=fmt(V)}).catch(()=>{}));
+ banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)});let V=0;Object.values(d).forEach(v=>V+=v.visits||0);if(V)countTo('stV',V);Object.values(d).forEach(v=>(v.shots||[]).forEach(u=>pool.push(u)))}).catch(()=>{}).finally(fillCards));
 // reviews
 $('rv').innerHTML=reviews.length?reviews.map(r=>`<article class="rc reveal"><div class="sc">${esc(r.rating)}/10 <small>rating</small></div><q>${esc(r.text)}</q><div class="who"><b>${esc(r.name)}</b><span>${esc(r.role||'')}</span></div></article>`).join(''):'<div class="empty">No reviews yet. Be the first to leave one below.</div>';
 let rate=10;const drawStars=()=>{$('rfStars').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" role="radio" aria-checked="${i+1===rate}" class="${i<rate?'on':''}" data-v="${i+1}">${i+1}</button>`).join('')};drawStars();
