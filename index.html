@@ -25,6 +25,11 @@ section{padding:110px 0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--c1:#2f8cff;--c2:#a66bff;--c3:#ff5fa2;--c4:#ff9a3c;--c5:#3ddc84;--c6:#22d3ee}
+.lab::before{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.rainbow{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6),var(--c1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 6s linear infinite}
+@keyframes rb{to{background-position:-200% 0}}
+.glowline{height:2px;background:linear-gradient(90deg,transparent,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),transparent);opacity:.7}
 </style>
 </head>
 <body>
@@ -49,11 +54,12 @@ header nav{display:flex;gap:26px;font-size:14px;color:var(--dim)}
 header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 @media(max-width:760px){header nav{display:none}}
 </style>
-<header id="top-bar"><div class="wrap"><a href="#top" class="logo chrome">H</a><nav><a href="#roles">Roles</a><a href="#game">Ragdoll Launch</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn fill" href="#contact" style="min-height:40px;padding:0 18px">Work with me</a></div></header>
+<header id="top-bar"><div class="wrap"><a href="#top" class="logo chrome">H</a><nav><a href="#roles">Roles</a><a href="#game">Ragdoll Launch</a><a href="#play">Play</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn fill" href="#contact" style="min-height:40px;padding:0 18px">Work with me</a></div></header>
 
 <style>
 #top{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px;position:relative;overflow:hidden}
-#top::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 35%,rgba(47,140,255,.18),transparent 70%),linear-gradient(115deg,transparent 46%,rgba(255,255,255,.06) 50%,transparent 54%)}
+#top::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 35% at 30% 30%,rgba(166,107,255,.20),transparent 70%),radial-gradient(ellipse 40% 35% at 72% 38%,rgba(47,140,255,.22),transparent 70%),radial-gradient(ellipse 35% 30% at 55% 75%,rgba(255,95,162,.14),transparent 70%),linear-gradient(115deg,transparent 46%,rgba(255,255,255,.06) 50%,transparent 54%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-3%,2%) scale(1.06)}}
 #top .big{font-size:clamp(90px,22vw,300px);text-align:center;position:relative;letter-spacing:.02em}
 #top .big span{color:var(--acc);-webkit-text-fill-color:var(--acc);filter:drop-shadow(0 0 22px var(--acc))}
 .hero-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:30px;position:relative}
@@ -80,6 +86,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .marq.r .t{animation-direction:reverse;color:var(--dim)}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
+<div class="glowline"></div>
 <div class="marq"><div class="t" id="m1"></div></div>
 <div class="marq r" style="border-top:0"><div class="t" id="m2"></div></div>
 
@@ -98,9 +105,11 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .head2 p{color:var(--dim);max-width:36ch;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
 .card{position:relative;background:linear-gradient(160deg,#121419,#0a0b0d);border:1px solid var(--line);padding:30px 28px 26px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
-.card:hover{border-color:#2c3a52;transform:translateY(-4px)}
-.card .num{position:absolute;right:20px;top:10px;font-family:"Alfa Slab One",serif;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1px #252932}
-.card .role{font:500 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);margin:0 0 10px;position:relative}
+.card{--c:var(--c1)}
+.card::after{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c);box-shadow:0 0 18px var(--c)}
+.card:hover{border-color:var(--c);transform:translateY(-4px);box-shadow:0 0 34px -10px var(--c)}
+.card .num{position:absolute;right:20px;top:10px;font-family:"Alfa Slab One",serif;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--c);opacity:.35}
+.card .role{font:500 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 10px;position:relative}
 .card h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:26px;line-height:1.15;margin:0 0 10px;position:relative}
 .card .d{color:#a9b0ba;font-size:15px;margin:0 0 22px;position:relative;flex:1}
 .card .btn{align-self:flex-start;min-height:42px;font-size:12px}
@@ -120,6 +129,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none}
 .feats li{border:1px solid var(--line);padding:14px 16px;background:#0c0d10;font-size:15px}
 .feats b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:28px;color:var(--ink);line-height:1.1}
+.feats li:nth-child(1) b{color:var(--c1)}.feats li:nth-child(2) b{color:var(--c5)}.feats li:nth-child(3) b{color:var(--c2)}.feats li:nth-child(4) b{color:var(--c4)}
 .tierbox{border:1px solid #1d3e6e;background:linear-gradient(160deg,#0d1626,#08090b);padding:30px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
 .tierbox .lv{font-family:"Alfa Slab One",serif;font-size:clamp(56px,8vw,92px);line-height:1}
 .tierbox .nm{font:700 20px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 4px;min-height:30px}
@@ -157,11 +167,32 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 </div></section>
 
 <style>
+#play{background:linear-gradient(180deg,#07080a,#0b0718);border-block:1px solid var(--line)}
+.gwrap{position:relative;border:1px solid #2a2350;background:#05040c;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);touch-action:none;user-select:none;-webkit-user-select:none}
+#gc{display:block;width:100%;height:clamp(300px,46vw,440px);cursor:pointer}
+.ghud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font:500 13px "JetBrains Mono",monospace;letter-spacing:.08em}
+.ghud b{display:block;font:400 28px "Alfa Slab One",serif;letter-spacing:0;line-height:1.1}
+.ghud .r{text-align:right}
+.gmsg{position:absolute;inset:auto 0 18px;text-align:center;font:700 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;pointer-events:none;color:#cfd5de}
+.grow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px;color:var(--dim);font-size:14px}
+.grow .btn{min-height:44px}
+</style>
+<section id="play"><div class="wrap">
+  <div class="head2 reveal"><div><p class="lab">Mini game</p><h2 class="chrome">Launch the <span class="rainbow" style="filter:none">ragdoll.</span></h2></div><p>Hold to charge, let go to launch. Hit the pads to bounce further and climb the tiers.</p></div>
+  <div class="gwrap reveal" id="gw">
+    <canvas id="gc" aria-label="Ragdoll launch mini game. Hold the mouse, a finger or the space bar to charge, release to launch."></canvas>
+    <div class="ghud"><div>DISTANCE<b id="gd">0</b></div><div class="r">BEST<b id="gb">0</b></div></div>
+    <div class="gmsg" id="gm">Hold to charge · release to launch</div>
+  </div>
+  <div class="grow"><button class="btn fill" id="gbtn">Hold to launch</button><span>Tip: space bar works too. Your best score is saved in this browser.</span></div>
+</div></section>
+
+<style>
 #skills{border-top:1px solid var(--line)}
 .sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid var(--line)}
 .sk div{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
 .sk h3{font:700 18px Inter,sans-serif;margin:0 0 6px}
-.sk h3::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:12px;vertical-align:2px;transform:rotate(45deg);box-shadow:0 0 8px var(--acc)}
+.sk h3::before{content:"";display:inline-block;width:8px;height:8px;background:var(--c,var(--acc));margin-right:12px;vertical-align:2px;transform:rotate(45deg);box-shadow:0 0 8px var(--c,var(--acc))}
 .sk p{color:var(--dim);font-size:15px;margin:0}
 </style>
 <section id="skills"><div class="wrap">
@@ -170,7 +201,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 </div></section>
 
 <style>
-#contact{text-align:center;padding:140px 0;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(47,140,255,.16),transparent 70%)}
+#contact{text-align:center;padding:140px 0;background:radial-gradient(ellipse 35% 50% at 35% 50%,rgba(166,107,255,.16),transparent 70%),radial-gradient(ellipse 35% 50% at 65% 50%,rgba(47,140,255,.16),transparent 70%)}
 #contact h2{font-size:clamp(42px,7vw,96px);max-width:14ch;margin:0 auto 22px}
 #contact p{color:#b7bec8;max-width:46ch;margin:0 auto 30px}
 #contact .cta{justify-content:center}
@@ -179,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 <section id="contact"><div class="wrap reveal">
   <p class="lab" style="justify-content:center">Contact</p>
-  <h2 class="chrome">Got a game that needs a community?</h2>
+  <h2 class="chrome">Got a game that needs a <span class="rainbow" style="filter:none">community?</span></h2>
   <p>I help Roblox games grow: building the Discord, running staff and bringing in content creators. Message me on Discord.</p>
   <div class="cta"><a class="btn fill" href="https://discord.com/users/1402254243456352286" target="_blank" rel="noopener">Message me on Discord</a><a class="btn" href="https://www.roblox.com/games/103761133752593" target="_blank" rel="noopener">Play Ragdoll Launch</a></div>
 </div></section>
@@ -274,7 +305,8 @@ setTimeout(()=>$('loader').classList.add('done'),3000);
 
 // marquees
 const m1=["Game Dev","Founder","Community Manager","Head Mod","Creator Manager","Recruitment"],m2=["Ragdoll Launch","SHS X Creators","Monkey Rivals","Drag an Egg","Break and Steal an Egg","Hall of Fame"];
-const mq=(a,s)=>{const h=a.map(x=>`<span>${esc(x)}</span><i>${s}</i>`).join('');return h+h+h+h};
+const cols=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
+const mq=(a,s)=>{const h=a.map((x,i)=>`<span>${esc(x)}</span><i style="color:${cols[i%6]}">${s}</i>`).join('');return h+h+h+h};
 $('m1').innerHTML=mq(m1,'✦');$('m2').innerHTML=mq(m2,'◆');
 
 // about text lights up word by word on scroll
@@ -285,10 +317,10 @@ const words=[...document.querySelectorAll('#idea span')];
 const lightUp=()=>{const r=$('idea').getBoundingClientRect(),vh=innerHeight;const f=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(f*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))};
 
 // cards
-const card=(c,i)=>`<article class="card reveal${c.star?' star':''}"><span class="num">${String(i+1).padStart(2,'0')}</span>${c.star?'<span class="pill">MY GAME</span>':''}<p class="role">${esc(c.r)}</p><h3>${esc(c.n)}</h3><p class="d">${esc(c.d)}</p><a class="btn" href="${esc(c.l)}" target="_blank" rel="noopener">${esc(c.b)} ↗</a></article>`;
+const card=(c,i)=>`<article class="card reveal${c.star?' star':''}" style="--c:${cols[i%6]}"><span class="num">${String(i+1).padStart(2,'0')}</span>${c.star?'<span class="pill">MY GAME</span>':''}<p class="role">${esc(c.r)}</p><h3>${esc(c.n)}</h3><p class="d">${esc(c.d)}</p><a class="btn" href="${esc(c.l)}" target="_blank" rel="noopener">${esc(c.b)} ↗</a></article>`;
 $('cur').innerHTML=current.map(card).join('');
 $('old').innerHTML=former.map(card).join('');
-$('sk').innerHTML=skills.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+$('sk').innerHTML=skills.map((s,i)=>`<div style="--c:${cols[i%6]}"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 
 // tier slider
 const tier=$('tier');
@@ -318,6 +350,82 @@ $('ptog').addEventListener('click',()=>{const o=pl.classList.toggle('open');$('p
 $('pq').addEventListener('input',drawList);
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){started=true;load(+b.dataset.i);setUI()}});
 drawList();setUI();
+
+// ===== mini game: launch the ragdoll =====
+{
+const cv=$('gc'),cx=cv.getContext('2d'),gw=$('gw');
+const C=['#2f8cff','#a66bff','#ff5fa2','#ff9a3c','#3ddc84','#22d3ee'];
+let W=0,H=0,dpr=1;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+new ResizeObserver(size).observe(cv);size();
+let best=0;try{best=+localStorage.getItem('rlBest')||0}catch(e){}
+$('gb').textContent=best;
+const G=1500,GROUND=()=>H-46;
+let st='idle',pw=0,pd=1,b=null,cam=0,t=0,pads=[],parts=[],stars=[],msgT=0;
+for(let i=0;i<70;i++)stars.push([Math.random()*3000,Math.random(),Math.random()*1.6+.3]);
+const tierOf=d=>{const n=Math.min(31,1+Math.floor(d/60));return n===31?'INFINITE':n===13?'LIMITLESS':'Tier '+n};
+const makePads=()=>{pads=[];let x=500;for(let i=0;i<60;i++){x+=380+Math.random()*700;pads.push({x,w:70,c:C[i%6],hit:0})}};
+const reset=()=>{st='idle';pw=0;cam=0;b={x:90,y:GROUND()-60,vx:0,vy:0,a:0,va:0,bounces:0};makePads();$('gd').textContent=0;msg('Hold to charge · release to launch')};
+const msg=m=>{$('gm').textContent=m};
+const press=()=>{if(st==='landed'){reset();return}if(st==='idle'){st='charge';pw=0;pd=1;msg('Release to launch!')}};
+const release=()=>{if(st!=='charge')return;st='fly';const sp=500+pw*1900,ang=-0.75;b.vx=Math.cos(ang)*sp;b.vy=Math.sin(ang)*sp;b.va=(Math.random()-.5)*14;burst(b.x,b.y,24);msg('')};
+const burst=(x,y,n,col)=>{for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*500,vy:-Math.random()*450,l:1,c:col||C[i%6]})};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();press()});
+addEventListener('pointerup',release);
+$('gbtn').addEventListener('pointerdown',e=>{e.preventDefault();press()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&gw.getBoundingClientRect().top<innerHeight&&gw.getBoundingClientRect().bottom>0&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(!e.repeat)press()}});
+addEventListener('keyup',e=>{if(e.code==='Space')release()});
+const step=dt=>{
+ t+=dt;
+ if(st==='charge'){pw+=pd*dt*1.1;if(pw>1){pw=1;pd=-1}if(pw<0){pw=0;pd=1}}
+ if(st==='fly'){
+  b.vy+=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;
+  const gy=GROUND()-14;
+  if(b.y>gy){
+   b.y=gy;
+   const pad=pads.find(p=>Math.abs(b.x-p.x)<p.w/2+10);
+   if(pad){b.vy=-Math.max(700,Math.abs(b.vy)*1.05);b.vx*=1.08;b.va=(Math.random()-.5)*18;pad.hit=1;burst(b.x,gy,30,pad.c);msg('BOING!');msgT=.6}
+   else{b.vy=-Math.abs(b.vy)*.45;b.vx*=.72;b.va*=.6;b.bounces++;if(Math.abs(b.vy)<120){b.vy=0;b.vx*=.9}}
+  }
+  if(b.y>=gy&&Math.abs(b.vx)<25&&b.vy===0){st='landed';const d=Math.round((b.x-90)/10);if(d>best){best=d;try{localStorage.setItem('rlBest',best)}catch(e){};$('gb').textContent=best;burst(b.x,gy-20,60);msg('NEW BEST! '+d+' studs · '+tierOf(d)+' · tap to go again')}else msg(d+' studs · '+tierOf(d)+' · tap to go again')}
+  $('gd').textContent=Math.max(0,Math.round((b.x-90)/10));
+  if(msgT>0){msgT-=dt;if(msgT<=0)msg('')}
+ }
+ cam+=((b.x-W*.3)-cam)*Math.min(1,dt*6);if(cam<0)cam=0;
+ parts=parts.filter(p=>(p.l-=dt*1.2)>0);parts.forEach(p=>{p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt});
+};
+const draw=()=>{
+ const gy=GROUND();
+ const sky=cx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0b0620');sky.addColorStop(1,'#120a2e');cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+ stars.forEach(([x,y,r])=>{const sx=((x-cam*.2)%3000+3000)%3000*(W/1500);cx.fillStyle='rgba(255,255,255,'+(.3+.4*Math.sin(t*2+x))+')';cx.fillRect(sx%W,y*(gy-40),r,r)});
+ // ground
+ cx.fillStyle='#16102e';cx.fillRect(0,gy,W,H-gy);
+ cx.strokeStyle='#a66bff';cx.lineWidth=2;cx.shadowColor='#a66bff';cx.shadowBlur=12;cx.beginPath();cx.moveTo(0,gy);cx.lineTo(W,gy);cx.stroke();cx.shadowBlur=0;
+ cx.font='500 11px "JetBrains Mono",monospace';cx.fillStyle='#7d76a8';cx.textAlign='center';
+ for(let m=Math.floor(cam/1000)*1000;m<cam+W+1000;m+=1000){const sx=m+90-cam;cx.fillRect(sx,gy,1,8);cx.fillText(m/10+'',sx,gy+22)}
+ // pads
+ pads.forEach(p=>{const sx=p.x-cam;if(sx<-100||sx>W+100)return;cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=16;cx.fillRect(sx-p.w/2,gy-6,p.w,6);cx.shadowBlur=0});
+ // cannon
+ const cxp=90-cam;if(cxp>-80){cx.save();cx.translate(cxp-10,gy-10);cx.rotate(-0.75);cx.fillStyle='#2b2f3a';cx.fillRect(-10,-14,64,28);cx.fillStyle='#2f8cff';cx.fillRect(46,-16,10,32);cx.restore();cx.fillStyle='#1d2130';cx.beginPath();cx.arc(cxp-10,gy-6,16,Math.PI,0);cx.fill()}
+ // ragdoll
+ const rx=b.x-cam,ry=b.y,fl=st==='fly'?Math.sin(t*22):0;
+ cx.save();cx.translate(rx,ry);cx.rotate(b.a);cx.lineCap='round';cx.lineWidth=5;
+ cx.strokeStyle='#ff9a3c';cx.beginPath();cx.moveTo(0,-4);cx.lineTo(-13,8+fl*8);cx.moveTo(0,-4);cx.lineTo(13,8-fl*8);cx.stroke();
+ cx.strokeStyle='#3ddc84';cx.beginPath();cx.moveTo(0,-18);cx.lineTo(-15,-10-fl*10);cx.moveTo(0,-18);cx.lineTo(15,-10+fl*10);cx.stroke();
+ cx.fillStyle='#2f8cff';cx.fillRect(-7,-24,14,22);
+ cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(0,-32,8,0,7);cx.fill();
+ cx.fillStyle='#111';cx.fillRect(-4,-34,2,2);cx.fillRect(2,-34,2,2);
+ cx.restore();
+ // particles
+ parts.forEach(p=>{cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.fillRect(p.x-cam,p.y,4,4)});cx.globalAlpha=1;
+ // power meter
+ if(st==='charge'||st==='idle'){const mw=Math.min(260,W-60),mx=(W-mw)/2,my=gy-130;cx.fillStyle='rgba(255,255,255,.08)';cx.fillRect(mx,my,mw,12);const g=cx.createLinearGradient(mx,0,mx+mw,0);C.forEach((c,i)=>g.addColorStop(i/5,c));cx.fillStyle=g;cx.fillRect(mx,my,mw*pw,12);cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=1;cx.strokeRect(mx,my,mw,12);cx.fillStyle='#cfd5de';cx.font='600 12px Inter,sans-serif';cx.fillText('POWER '+Math.round(pw*100)+'%',W/2,my-8)}
+};
+let last=performance.now(),vis=false;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=performance.now();requestAnimationFrame(loop)}}).observe(cv);
+const loop=now=>{if(!vis)return;const dt=Math.min(.033,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)};
+reset();draw();
+}
 }
 </script>
 </body>
