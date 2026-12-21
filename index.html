@@ -6,7 +6,7 @@
 <title>Hugo — Roblox Dev &amp; Community</title>
 <meta name="claude:search" content="A dark, chrome-styled personal portfolio for a Roblox game developer and community manager. Visitors scroll through a neon loading screen, a hero, current and former Discord server roles with join buttons, a featured Roblox game with a tier slider, skills, and a music bar that plays a YouTube music video on repeat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050506;--card:#0e0f12;--line:#1f2228;--ink:#f2f4f8;--dim:#8a919c;--acc:#2f8cff;--acc2:#7cc4ff}
 *{box-sizing:border-box;min-width:0}
@@ -54,7 +54,7 @@ header nav{display:flex;gap:26px;font-size:14px;color:var(--dim)}
 header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 @media(max-width:760px){header nav{display:none}}
 </style>
-<header id="top-bar"><div class="wrap"><a href="#top" class="logo chrome">H</a><nav><a href="#roles">Roles</a><a href="#game">Ragdoll Launch</a><a href="#play">Play</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn fill" href="#contact" style="min-height:40px;padding:0 18px">Work with me</a></div></header>
+<header id="top-bar"><div class="wrap"><a href="#top" class="logo chrome">H</a><nav><a href="#roles">Roles</a><a href="#game">Ragdoll Launch</a><a href="#play">Play</a><a href="#skills">Skills</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav><a class="btn fill" href="#contact" style="min-height:40px;padding:0 18px">Work with me</a></div></header>
 
 <style>
 #top{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px;position:relative;overflow:hidden}
@@ -74,9 +74,26 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 <div id="top"><div class="wrap">
   <p class="chrome big reveal">HUG<span>O</span></p>
   <div class="hero-row">
-    <div class="reveal"><p class="tag"><b></b>Roblox dev · community · creators</p><h1 class="chrome">I build games and the communities around them.</h1></div>
+    <div class="reveal"><p class="tag"><b></b>Roblox dev · community · creators</p><h1 class="chrome">I build games and the <em>communities</em> around them.</h1></div>
     <div class="reveal"><p>Founder of Ragdoll Launch, co-founder of SHS X Creators, and staff across some of Roblox's busiest Discord communities.</p><div class="cta"><a class="btn fill" href="#roles">See my work</a><a class="btn" href="https://www.roblox.com/games/103761133752593" target="_blank" rel="noopener">Play my game</a></div></div>
   </div>
+</div></div>
+
+<style>
+.stats{border-top:1px solid var(--line);background:#07080b}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stats div.s{padding:30px 20px;border-left:1px solid var(--line)}
+.stats div.s:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(28px,4vw,44px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff}
+.stats span{display:block;margin-top:8px;font-size:13px;color:var(--dim)}
+.stats .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;margin-right:7px;vertical-align:1px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div.s:nth-child(3){border-left:0}.stats div.s{border-top:1px solid var(--line)}}
+</style>
+<div class="stats"><div class="wrap">
+  <div class="s"><b id="stV">—</b><span>Roblox visits across my games</span></div>
+  <div class="s"><b id="stM">—</b><span>Discord members I help run</span></div>
+  <div class="s"><b id="stO">—</b><span class="live">Online right now</span></div>
+  <div class="s"><b>7</b><span>Games &amp; communities</span></div>
 </div></div>
 
 <style>
@@ -88,7 +105,6 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 </style>
 <div class="glowline"></div>
 <div class="marq"><div class="t" id="m1"></div></div>
-<div class="marq r" style="border-top:0"><div class="t" id="m2"></div></div>
 
 <style>
 .idea{padding:130px 0}
@@ -101,7 +117,9 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 
 <style>
 .head2{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
-.head2 h2{font-size:clamp(40px,6vw,76px)}
+.head2 h2{font-size:clamp(36px,5vw,60px)}
+.head2 h2.chrome,#contact h2.chrome,.hero-row h1.chrome{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.03em;background:none;color:#f4f6fa;-webkit-text-fill-color:#f4f6fa;filter:none;line-height:1.02}
+.head2 h2 em,#contact h2 em,.hero-row h1 em{font-style:normal;color:var(--acc);-webkit-text-fill-color:var(--acc)}
 .head2 p{color:var(--dim);max-width:36ch;margin:0}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:860px;margin:0 auto}
 .sv .ban{aspect-ratio:16/6}
@@ -147,7 +165,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .sv .join:hover{filter:brightness(1.15)}
 </style>
 <section id="roles"><div class="wrap">
-  <div class="head2 reveal"><div><p class="lab">Current roles</p><h2 class="chrome">Where I work now.</h2></div><p>My own game plus five communities, with live player and member counts.</p></div>
+  <div class="head2 reveal"><div><p class="lab">Current roles</p><h2 class="chrome">Where I work <em>now.</em></h2></div><p>My own game plus five communities, with live player and member counts.</p></div>
   <div class="grid" id="cur"></div>
 </div></section>
 
@@ -210,7 +228,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 #play{padding-bottom:170px}
 </style>
 <section id="play"><div class="wrap">
-  <div class="head2 reveal"><div><p class="lab">Mini game</p><h2 class="chrome">Launch the <span class="rainbow" style="filter:none">ragdoll.</span></h2></div><p>Hold to charge and let go in the green zone for a PERFECT launch. Bounce on pads, fly through boost rings and grab stars.</p></div>
+  <div class="head2 reveal"><div><p class="lab">Mini game</p><h2 class="chrome">Launch the <em>ragdoll.</em></h2></div><p>Hold to charge and let go in the green zone for a PERFECT launch. Bounce on pads, fly through boost rings and grab stars.</p></div>
   <div class="gwrap reveal" id="gw">
     <canvas id="gc" aria-label="Ragdoll launch mini game. Hold the mouse, a finger or the space bar to charge, release to launch."></canvas>
     <div class="ghud"><div>DISTANCE<b id="gd">0</b><span class="tier" id="gt">TIER 1</span></div><div class="m">STARS<b id="gs">0</b></div><div class="r">BEST<b id="gb">0</b></div></div>
@@ -240,9 +258,52 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
+<style>
+#reviews{border-top:1px solid var(--line)}
+.rv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-bottom:40px}
+.rc{background:#0c0d11;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rc .sc{font:800 22px "Inter Tight",Inter,sans-serif;color:var(--acc)}
+.rc .sc small{font-size:14px;color:var(--dim)}
+.rc q{color:#d5dae2;font-size:15px;line-height:1.6;flex:1;quotes:"\201C" "\201D"}
+.rc .who b{display:block;font-size:15px}.rc .who span{font-size:13px;color:var(--dim)}
+.rv .empty{grid-column:1/-1;border:1px dashed #2a2f3a;border-radius:16px;padding:30px;text-align:center;color:var(--dim)}
+.rf{max-width:760px;margin:0 auto;background:#0c0d11;border:1px solid var(--line);border-radius:18px;padding:28px}
+.rf h3{font:700 22px "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+.rf>p{color:var(--dim);margin:0 0 20px;font-size:15px}
+.rf .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.rf .row{grid-template-columns:minmax(0,1fr)}}
+.rf label{display:block;font-size:13px;color:#b9c0ca;margin-bottom:14px}
+.rf input,.rf textarea{display:block;width:100%;margin-top:6px;min-height:46px;font:16px Inter,sans-serif;color:var(--ink);background:#08090c;border:1px solid #2a2f3a;border-radius:10px;padding:10px 12px}
+.rf textarea{min-height:110px;resize:vertical}
+.rf input:focus,.rf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.stars{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stars button{width:40px;height:40px;border-radius:8px;border:1px solid #2a2f3a;background:#08090c;color:var(--dim);font:700 14px Inter,sans-serif;cursor:pointer}
+.stars button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rf .hp{position:absolute;left:-9999px}
+.rf .send{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rf .note{font-size:14px;color:var(--dim)}
+.rf .note.ok{color:#3ddc84}.rf .note.err{color:#ff7a7a}
+</style>
+<section id="reviews"><div class="wrap">
+  <div class="head2 reveal"><div><p class="lab">Reviews</p><h2 class="chrome">What people <em>say.</em></h2></div><p>From people I've worked with across Roblox games and communities.</p></div>
+  <div class="rv" id="rv"></div>
+  <form class="rf reveal" id="rf" novalidate>
+    <h3>Worked with me? Leave a review</h3>
+    <p>Reviews are checked before they go up on the site.</p>
+    <div class="row">
+      <label>Your name<input id="rfName" name="name" maxlength="40" autocomplete="nickname" required></label>
+      <label>Your role / server <input id="rfRole" name="role" maxlength="60" placeholder="e.g. Owner / Drag an Egg"></label>
+    </div>
+    <label>Rating<div class="stars" id="rfStars" role="radiogroup" aria-label="Rating out of 10"></div></label>
+    <label>Your review<textarea id="rfText" name="text" maxlength="600" required></textarea></label>
+    <input class="hp" id="rfWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="send"><button class="btn fill" type="submit" id="rfBtn">Send review</button><span class="note" id="rfNote" role="status"></span></div>
+  </form>
+</div></section>
+
 <section id="contact"><div class="wrap reveal">
   <p class="lab" style="justify-content:center">Contact</p>
-  <h2 class="chrome">Got a game that needs a <span class="rainbow" style="filter:none">community?</span></h2>
+  <h2 class="chrome">Got a game that needs a <em>community?</em></h2>
   <p>I help Roblox games grow: building the Discord, running staff and bringing in content creators. Message me on Discord.</p>
   <div class="cta"><a class="btn fill" href="https://discord.com/users/1402254243456352286" target="_blank" rel="noopener">Message me on Discord</a><a class="btn" href="https://www.roblox.com/games/103761133752593" target="_blank" rel="noopener">Play Ragdoll Launch</a></div>
 </div></section>
@@ -302,6 +363,9 @@ const current=[
 const former=[
  {n:"Capybara Vs Plants",roles:["Trial Mod"],invite:"YwXEV2AT3",d:"Where I first joined a staff team and learned how moderation works.",old:1}
 ];
+/* Approved reviews: add them here, newest first. Only real ones. */
+const reviews=[
+];
 const skills=[
  ["Roblox game development","Building and shipping updates for my own game in Roblox Studio."],
  ["Community management","Running Discord servers, announcements and events for Roblox games."],
@@ -339,7 +403,7 @@ setTimeout(()=>$('loader').classList.add('done'),3000);
 const m1=["Game Dev","Founder","Community Manager","Head Mod","Creator Manager","Recruitment"],m2=["Ragdoll Launch","SHS X Creators","Monkey Rivals","Drag an Egg","Break and Steal an Egg","Hall of Fame"];
 const cols=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
 const mq=(a,s)=>{const h=a.map((x,i)=>`<span>${esc(x)}</span><i style="color:${cols[i%6]}">${s}</i>`).join('');return h+h+h+h};
-$('m1').innerHTML=mq(m1,'✦');$('m2').innerHTML=mq(m2,'◆');
+$('m1').innerHTML=mq(m1,'✦');
 
 // about text lights up word by word on scroll
 const idea="I've been on staff teams since my first trial mod role. Now I build my own game, co-run a creator community and manage some of Roblox's biggest servers.";
@@ -372,12 +436,25 @@ const inv=all.filter(c=>c.invite).map(c=>c.invite),pls=all.filter(c=>c.place).ma
 fetch('/api/invite?codes='+inv.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.invite];if(!v)return;const el=$('sv'+k);
  el.querySelector('.on').innerHTML='<i></i>'+fmt(v.online)+' online';el.querySelector('.mm').innerHTML='<i class="m"></i>'+fmt(v.members)+' members';
  if(v.desc)el.querySelector('.desc').textContent=v.desc;
- banOf(k,v.banner||v.splash);icoOf(k,v.icon)});all.forEach((c,k)=>{const v=d[c.invite];if(v&&!c.place&&!v.banner&&!v.splash)iconBan(k,v.icon,1)})}).catch(()=>{}).finally(()=>
+ banOf(k,v.banner||v.splash);icoOf(k,v.icon)});all.forEach((c,k)=>{const v=d[c.invite];if(v&&!c.place&&!v.banner&&!v.splash)iconBan(k,v.icon,1)});let M=0,O=0;Object.values(d).forEach(v=>{M+=v.members||0;O+=v.online||0});if(M){$('stM').textContent=fmt(M);$('stO').textContent=fmt(O)}}).catch(()=>{}).finally(()=>
 fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.place];if(!v)return;const el=$('sv'+k);
  const gr=el.querySelector('.grow2');setImg(gr.querySelector('.gi'),v.icon);if(v.name)gr.querySelector('b').textContent=v.name;gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
  const sh=el.querySelector('.shots');sh.innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)sh.remove();
  if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
- banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)})}).catch(()=>{}));
+ banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)});let V=0;Object.values(d).forEach(v=>V+=v.visits||0);if(V)$('stV').textContent=fmt(V)}).catch(()=>{}));
+// reviews
+$('rv').innerHTML=reviews.length?reviews.map(r=>`<article class="rc reveal"><div class="sc">${esc(r.rating)}/10 <small>rating</small></div><q>${esc(r.text)}</q><div class="who"><b>${esc(r.name)}</b><span>${esc(r.role||'')}</span></div></article>`).join(''):'<div class="empty">No reviews yet. Be the first to leave one below.</div>';
+let rate=10;const drawStars=()=>{$('rfStars').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" role="radio" aria-checked="${i+1===rate}" class="${i<rate?'on':''}" data-v="${i+1}">${i+1}</button>`).join('')};drawStars();
+$('rfStars').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){rate=+b.dataset.v;drawStars()}});
+$('rf').addEventListener('submit',async e=>{e.preventDefault();const note=$('rfNote'),btn=$('rfBtn');note.className='note';
+ const body={name:$('rfName').value.trim(),role:$('rfRole').value.trim(),text:$('rfText').value.trim(),rating:rate,website:$('rfWeb').value};
+ if(body.name.length<2||body.text.length<10){note.className='note err';note.textContent='Add your name and at least a sentence.';return}
+ btn.disabled=true;note.textContent='Sending…';
+ try{const r=await fetch('/api/review',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));
+  if(r.ok){note.className='note ok';note.textContent='Thanks! Your review was sent and will show up once it\'s approved.';$('rf').reset();rate=10;drawStars()}
+  else{note.className='note err';note.textContent=d.error||'Could not send. Try again later.'}}
+ catch(err){note.className='note err';note.textContent='Could not send. Check your connection and try again.'}
+ btn.disabled=false});
 $('sk').innerHTML=skills.map((s,i)=>`<div style="--c:${cols[i%6]}"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 
 // tier slider
