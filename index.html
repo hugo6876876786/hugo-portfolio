@@ -85,17 +85,17 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 
 <style>
 #big{position:relative;height:320vh;border-top:1px solid var(--line);background:#06070b}
-#big .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 75% 65% at 50% 50%,rgb(var(--bgc,16 33 63)),#06070b 75%)}
+#big .stick{position:sticky;top:0;height:100vh;padding-top:68px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 75% 65% at 50% 50%,rgb(var(--bgc,16 33 63)),#06070b 75%)}
 #big .fl{position:absolute;inset:0;pointer-events:none;z-index:0}
 #big .fc{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.9);box-shadow:0 24px 60px rgba(0,0,0,.55);background:#14161c;will-change:transform;opacity:0;transition:opacity .6s}
 #big .fc.ok{opacity:1}
 #big .fc img{width:100%;height:100%;object-fit:cover;display:block}
-#big .veil{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 42% 36% at 50% 50%,rgba(6,7,11,.85),rgba(6,7,11,.35) 70%,transparent);pointer-events:none;opacity:var(--vo,0)}
+#big .veil{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 40% 34% at 50% 53%,rgba(6,7,11,.85),rgba(6,7,11,.35) 70%,transparent);pointer-events:none;opacity:var(--vo,0)}
 #big .in{position:relative;z-index:2;text-align:center;padding:0 16px;width:100%;pointer-events:none}
-#big .cap{position:absolute;left:0;right:0;top:12vh;z-index:4;text-shadow:0 2px 12px #000;text-align:center;font:600 13px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--acc2);margin:0}
+#big .cap{position:relative;z-index:4;text-shadow:0 2px 12px #000;text-align:center;opacity:var(--no,0);margin-bottom:clamp(14px,3vh,30px)!important;font:600 13px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--acc2);margin:0}
 #big .nums{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:clamp(30px,5vw,90px);row-gap:clamp(18px,3vh,36px);opacity:var(--no,0);transform:scale(var(--ns,.85))}
 #big .n.c{grid-column:1/-1}
-#big .n b{display:block;font:900 clamp(58px,10vw,176px)/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 0%,#e3eeff 45%,#7cb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 34px rgba(47,140,255,.5));white-space:nowrap}
+#big .n b{display:block;font:900 clamp(44px,min(7.8vw,12vh),160px)/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff 0%,#e3eeff 45%,#7cb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 34px rgba(47,140,255,.5));white-space:nowrap}
 #big .n span{display:block;margin-top:10px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.28em;text-transform:uppercase;color:#c3d0e6}
 #big .n span.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;margin-right:8px;vertical-align:1px}
 #big .chip{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(20px,4vh,40px);padding:12px 20px;border-radius:999px;background:rgba(10,14,24,.8);border:1px solid rgba(124,182,255,.3);backdrop-filter:blur(8px);font:600 15px Inter,sans-serif;color:#e6ecf7;opacity:var(--no,0)}
@@ -104,10 +104,10 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 </style>
 <section id="big" aria-label="Combined stats">
  <div class="stick" id="bigS">
-  <p class="cap">Combined across every game I've worked on</p>
   <div class="fl" id="fl"></div>
   <div class="veil"></div>
   <div class="in">
+    <p class="cap">Combined across every game I've worked on</p>
     <div class="nums">
       <div class="n"><b id="stV">0</b><span>Roblox visits</span></div>
       <div class="n"><b id="stM">0</b><span>Discord members</span></div>
@@ -466,16 +466,16 @@ const countTo=(id,n)=>{targets[id]=n;if(bigSeen)runCount(id)};
 const pool=[];let cards=[];
 const NC=()=>innerWidth<760?10:14;
 const fillCards=()=>{const imgs=[...new Set(pool)];if(!imgs.length)return;const n=NC();
- $('fl').innerHTML=Array.from({length:n},(_,i)=>`<div class="fc" style="--w:${innerWidth<760?'clamp(120px,36vw,190px)':'clamp(160px,17vw,300px)'};z-index:${n-i}"><img alt="" src="${esc(imgs[i%imgs.length])}"></div>`).join('');
+ $('fl').innerHTML=Array.from({length:n},(_,i)=>`<div class="fc" style="--w:${innerWidth<760?'clamp(120px,36vw,190px)':'clamp(130px,min(14vw,22vh),270px)'};z-index:${n-i}"><img alt="" src="${esc(imgs[i%imgs.length])}"></div>`).join('');
  cards=[...$('fl').querySelectorAll('.fc')];cards.forEach((c,i)=>{const a=-Math.PI/2+i/n*Math.PI*2+(i%2?.12:-.08);c.dataset.a=a;c.dataset.r=(i%2?1:-1)*(5+(i*7)%9);const im=c.querySelector('img');const ok=()=>c.classList.add('ok');im.complete?ok():im.onload=ok});drawBig()};
 const clamp01=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const drawBig=()=>{const r=big.getBoundingClientRect(),span=r.height-innerHeight;let p=reduce?1:clamp01(-r.top/span);
  if(r.bottom<0||r.top>innerHeight)return;
- const W=innerWidth,H=innerHeight,rx=W*(W<760?.38:.44),ry=H*(W<760?.38:.41),t=performance.now()/1000;
+ const W=innerWidth,H=innerHeight,cw=cards[0]?cards[0].offsetWidth:200,ch=cw*.625,rx=Math.max(80,W/2-cw*.55),ry=Math.max(80,(H-68)/2-ch*.62),oy=34,t=performance.now()/1000;
  cards.forEach((c,i)=>{const k=ease(clamp01((p-.12-i*.012)/.42)),a=+c.dataset.a;
   const tx=Math.cos(a)*rx,ty=Math.sin(a)*ry,bob=Math.sin(t*1.2+i)*6*k;
-  const x=tx*k+(1-k)*(i*1.5-10),y=ty*k+(1-k)*(-i*4+20)+bob,rot=(+c.dataset.r)*k+(1-k)*((i-7)*1.2),sc=.9+.1*k+(1-k)*.25;
+  const x=tx*k+(1-k)*(i*1.5-10),y=oy+ty*k+(1-k)*(-i*4+20)+bob,rot=(+c.dataset.r)*k+(1-k)*((i-7)*1.2),sc=.9+.1*k+(1-k)*.25;
   c.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`});
  const no=clamp01((p-.32)/.2);bigS.style.setProperty('--no',no);bigS.style.setProperty('--ns',.85+.15*no);bigS.style.setProperty('--vo',no);
  const l=Math.round(16+22*p),g=Math.round(33+30*p),bl=Math.round(63+50*p);bigS.style.setProperty('--bgc',`${l} ${g} ${bl}`);
