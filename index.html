@@ -118,7 +118,7 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .sv:hover .ban img{transform:scale(1.04)}
 .sv .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0c0d11)}
 .sv .ban .ph{position:absolute;inset:0;display:grid;place-items:center;font:400 64px "Alfa Slab One",serif;color:rgba(255,255,255,.12)}
-.sv .bd{position:relative;padding:0 22px 22px;margin-top:-40px;z-index:1}
+.sv .bd{position:relative;padding:0 22px 22px;margin-top:-40px;z-index:5}
 .sv .ico{width:74px;height:74px;border-radius:18px;border:3px solid #0c0d11;background:linear-gradient(135deg,var(--c),#111);box-shadow:0 0 0 2px var(--c),0 8px 24px rgba(0,0,0,.5);object-fit:cover;display:grid;place-items:center;font:400 30px "Alfa Slab One",serif;color:#fff;overflow:hidden}
 .sv .ico img{width:100%;height:100%;object-fit:cover}
 .sv h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:400 24px/1.15 "Alfa Slab One",serif;margin:14px 0 6px}
@@ -246,9 +246,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>© 2026 Hugo</span><span>Roblox dev · community manager</span></div></footer>
 
 <style>
-#player{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 24px));background:rgba(12,13,16,.94);backdrop-filter:blur(12px);border:1px solid #233149;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(47,140,255,.12)}
-#player .bar{display:flex;align-items:center;gap:12px;padding:10px 12px}
-#player .vid{width:200px;height:113px;flex:none;background:#000;overflow:hidden;border:1px solid #2b303a}
+#player{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;width:min(460px,calc(100% - 24px));background:rgba(12,13,16,.94);backdrop-filter:blur(12px);border:1px solid #233149;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(47,140,255,.12)}
+#player .bar{display:flex;align-items:center;gap:10px;padding:8px 10px}
+#player .vid{width:96px;height:54px;flex:none;background:#000;overflow:hidden;border:1px solid #2b303a}
 #player .vid iframe,#player .vid>div{width:100%;height:100%;display:block;border:0}
 #player .eq{display:flex;gap:3px;align-items:end;height:18px;width:22px;flex:none}
 #player .eq i{width:4px;background:var(--acc);height:30%;animation:eq 1s ease-in-out infinite}
@@ -270,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #player li small{color:var(--dim)}
 #player .empty{color:var(--dim);font-size:14px;padding:8px 6px}
 #player .hint{font-size:12px;color:var(--acc2);margin:0}
-@media(max-width:560px){#player .vid{width:120px;height:68px}}
+@media(max-width:560px){#player .vid{width:72px;height:41px}}
 </style>
 <div id="player" class="off">
   <div class="bar">
@@ -373,7 +373,7 @@ fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{al
  const gr=el.querySelector('.grow2');setImg(gr.querySelector('.gi'),v.icon);if(v.name)gr.querySelector('b').textContent=v.name;gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
  const sh=el.querySelector('.shots');sh.innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)sh.remove();
  if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
- banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon)},50)})}).catch(()=>{}));
+ banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)})}).catch(()=>{}));
 $('sk').innerHTML=skills.map((s,i)=>`<div style="--c:${cols[i%6]}"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 
 // tier slider
