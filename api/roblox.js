@@ -47,7 +47,8 @@ module.exports = async (req, res) => {
         visits: g.visits || 0,
         playing: g.playing || 0,
         icon: ic.imageUrl || '',
-        shots: (th.thumbnails || []).map((t) => t.imageUrl).filter(Boolean).slice(0, 3),
+        // skip Roblox's default placeholder (its targetId is the place itself)
+        shots: (th.thumbnails || []).filter((t) => String(t.targetId) !== String(p) && t.state === 'Completed').map((t) => t.imageUrl).filter(Boolean).slice(0, 3),
       };
     }
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');

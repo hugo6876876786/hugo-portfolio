@@ -109,6 +109,12 @@ header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
 .sv .ban{position:relative;aspect-ratio:16/7;background:radial-gradient(circle at 30% 30%,var(--c),transparent 60%),linear-gradient(135deg,#141826,#0a0b10);overflow:hidden}
 .sv .ban img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s,transform .6s}
 .sv .ban img.ok{opacity:1}
+.sv .ban img.blur{filter:blur(28px) saturate(1.6) brightness(.8);transform:scale(1.4)}
+.sv:hover .ban img.blur{transform:scale(1.45)}
+.sv .ban img.fg{position:absolute;inset:0;z-index:1;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.sv .ban img.fg.ok{opacity:1}
+.sv:hover .ban img.fg{transform:scale(1.03)}
+.sv .ban::after{z-index:2}
 .sv:hover .ban img{transform:scale(1.04)}
 .sv .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0c0d11)}
 .sv .ban .ph{position:absolute;inset:0;display:grid;place-items:center;font:400 64px "Alfa Slab One",serif;color:rgba(255,255,255,.12)}
@@ -356,16 +362,18 @@ $('old').innerHTML=former.map(card).join('');
 // live pictures + numbers (works on the real site via /api)
 const setImg=(img,src)=>{if(!img||!src)return;img.onload=()=>img.classList.add('ok');img.src=src};
 const banOf=(k,src)=>{const el=$('sv'+k);if(!el||!src||el.dataset.ban)return;el.dataset.ban=1;setImg(el.querySelector('.ban img'),src)};
+const iconBan=(k,src,ext)=>{const el=$('sv'+k);if(!el||!src||el.dataset.ban)return;el.dataset.ban=1;const bn=el.querySelector('.ban'),im=bn.querySelector('img');im.classList.add('blur');setImg(im,src);if(ext){const fg=new Image();fg.className='fg';fg.alt='';fg.onload=()=>fg.classList.add('ok');fg.src=src;bn.insertBefore(fg,bn.querySelector('.ph'))}};
 const icoOf=(k,src)=>{const el=$('sv'+k);if(!el||!src||el.dataset.ico)return;el.dataset.ico=1;const d=el.querySelector('.ico');const im=new Image();im.alt='';im.onload=()=>{d.textContent='';d.appendChild(im)};im.src=src};
 const inv=all.filter(c=>c.invite).map(c=>c.invite),pls=all.filter(c=>c.place).map(c=>c.place);
 fetch('/api/invite?codes='+inv.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.invite];if(!v)return;const el=$('sv'+k);
  el.querySelector('.on').innerHTML='<i></i>'+fmt(v.online)+' online';el.querySelector('.mm').innerHTML='<i class="m"></i>'+fmt(v.members)+' members';
  if(v.desc)el.querySelector('.desc').textContent=v.desc;
- banOf(k,v.banner||v.splash);icoOf(k,v.icon)})}).catch(()=>{}).finally(()=>
+ banOf(k,v.banner||v.splash);icoOf(k,v.icon)});all.forEach((c,k)=>{const v=d[c.invite];if(v&&!c.place&&!v.banner&&!v.splash)iconBan(k,v.icon,1)})}).catch(()=>{}).finally(()=>
 fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.place];if(!v)return;const el=$('sv'+k);
  const gr=el.querySelector('.grow2');setImg(gr.querySelector('.gi'),v.icon);if(v.name)gr.querySelector('b').textContent=v.name;gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
- el.querySelector('.shots').innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');
- banOf(k,v.shots[0]);icoOf(k,v.icon)})}).catch(()=>{}));
+ const sh=el.querySelector('.shots');sh.innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)sh.remove();
+ if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
+ banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon)},50)})}).catch(()=>{}));
 $('sk').innerHTML=skills.map((s,i)=>`<div style="--c:${cols[i%6]}"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 
 // tier slider
