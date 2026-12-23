@@ -404,7 +404,7 @@ const current=[
  {n:"Ragdoll Launch",roles:["Founder","Owner","Developer"],place:"103761133752593",d:"My own Roblox physics launcher: fling your ragdoll, roll rare throw tiers and unlock new worlds."},
  {n:"SHS X Creators",roles:["Co-Founder"],invite:"QH587VwaG",d:"A staff-approved community connecting Roblox game owners with TikTokers, YouTubers and streamers."},
  {n:"Monkey Rivals",roles:["Community Manager"],invite:"mx2at4t4G",d:"Running the community for Mad Monkey Labs' game: the Discord, announcements and the people in it."},
- {n:"Drag an Egg",roles:["Head Mod","CC Coordinator"],invite:"PztgccU7H",place:"129522611302751",d:"Leading moderation for DRL Games' community and setting video requirements for its content creators."},
+ {n:"Drag an Egg",roles:["Head Mod","CC Coordinator"],invite:"Kt27f7UvHm",place:"129522611302751",d:"Leading moderation for DRL Games' community and setting video requirements for its content creators."},
  {n:"Break and Steal an Egg",roles:["CCM","In-Game Mod","Moderator"],invite:"FAwJNwF2s",place:"114326934417838",d:"Managing content creators and moderating both the Discord and the game."},
  {n:"Hall of Fame",roles:["HOF Team","Recruitment Staff","Legendary Staff","Acknowledged","IL Games","DRL Games"],invite:"kSgD2uE3A",d:"Finding and bringing new members into the community."}
 ];
@@ -514,6 +514,7 @@ fetch('/api/invite?codes='+inv.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all
  if(v.desc)el.querySelector('.desc').textContent=v.desc;
  banOf(k,v.banner||v.splash);icoOf(k,v.icon)});all.forEach((c,k)=>{const v=d[c.invite];if(v&&!c.place&&!v.banner&&!v.splash)iconBan(k,v.icon,1)});let M=0,O=0;Object.values(d).forEach(v=>{M+=v.members||0;O+=v.online||0});if(M){countTo('stM',M);countTo('stO',O)};Object.values(d).forEach(v=>{if(v.banner)pool.push(v.banner)})}).catch(()=>{}).finally(()=>
 fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{all.forEach((c,k)=>{const v=d[c.place];if(!v)return;const el=$('sv'+k);
+ const on=el.querySelector('.on');if(on&&on.textContent.includes('—')){on.innerHTML='<i></i>'+fmt(v.playing)+' playing';el.querySelector('.mm').innerHTML='<i class="m"></i>'+fmt(v.visits)+' visits'}
  const gr=el.querySelector('.grow2');setImg(gr.querySelector('.gi'),v.icon);if(v.name)gr.querySelector('b').textContent=v.name;gr.querySelector('small').textContent=fmt(v.visits)+' visits · '+fmt(v.playing)+' playing';
  const sh=el.querySelector('.shots');sh.innerHTML=v.shots.map(u=>`<img alt="${esc(c.n)} screenshot" loading="lazy" src="${esc(u)}">`).join('');if(!v.shots.length)sh.remove();
  if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
