@@ -520,7 +520,10 @@ fetch('/api/roblox?places='+pls.join(',')).then(r=>r.ok?r.json():{}).then(d=>{al
  if(v.visits<1000)gr.querySelector('small').textContent='Roblox game';
  banOf(k,v.shots[0]);icoOf(k,v.icon);if(!v.shots.length)setTimeout(()=>{if(!el.dataset.ban)iconBan(k,v.icon,1)},50)});const gm=['129522611302751','114326934417838'],md=['17625359962'];let V=0,V2=0;gm.forEach(k=>V+=(d[k]||{}).visits||0);md.forEach(k=>V2+=(d[k]||{}).visits||0);if(V)countTo('stV',V);if(V2)countTo('stV2',V2);Object.values(d).forEach(v=>(v.shots||[]).forEach(u=>pool.push(u)))}).catch(()=>{}).finally(fillCards));
 // reviews
-$('rv').innerHTML=reviews.length?reviews.map(r=>`<article class="rc reveal"><div class="sc">${esc(r.rating)}/10 <small>rating</small></div><q>${esc(r.text)}</q><div class="who"><b>${esc(r.name)}</b><span>${esc(r.role||'')}</span></div></article>`).join(''):'<div class="empty">No reviews yet. Be the first to leave one below.</div>';
+const drawReviews=list=>{$('rv').innerHTML=list.length?list.map(r=>`<article class="rc "><div class="sc">${esc(r.rating)}/10 <small>rating</small></div><q>${esc(r.text)}</q><div class="who"><b>${esc(r.name)}</b><span>${esc(r.role||'')}</span></div></article>`).join(''):'<div class="empty">No reviews yet. Be the first to leave one below.</div>';};
+drawReviews(reviews);
+// reviews approved in Discord show up here by themselves
+fetch('/api/reviews?site=hugo').then(r=>r.ok?r.json():[]).then(l=>{if(Array.isArray(l)&&l.length)drawReviews([...l,...reviews])}).catch(()=>{});
 let rate=10;const drawStars=()=>{$('rfStars').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" role="radio" aria-checked="${i+1===rate}" class="${i<rate?'on':''}" data-v="${i+1}">${i+1}</button>`).join('')};drawStars();
 $('rfStars').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){rate=+b.dataset.v;drawStars()}});
 $('rf').addEventListener('submit',async e=>{e.preventDefault();const note=$('rfNote'),btn=$('rfBtn');note.className='note';
